@@ -1,0 +1,13 @@
+fastapi
+langchain
+qdrant-client
+python-dotenv
+langchain-qdrant
+langchain-openai
+langchain-text-splitters
+langchain-core
+langchain-community
+langchain_classic
+beautifulsoup4
+uvicorn
+pydantic
