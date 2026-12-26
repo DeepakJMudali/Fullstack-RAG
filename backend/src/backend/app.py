@@ -1,7 +1,8 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from .protection import check_rate_limit, require_indexing_key
 from .qdrant import upload_doc_url
 from .rag import get_answer_and_docs
 app = FastAPI(
@@ -19,11 +20,12 @@ app.add_middleware(
 )
 
 class Message(BaseModel):
-    message : str
+    message : str = Field(max_length=2000)
 
 @app.post("/chat", description="chat with the RAG APi using this end point.")
 def chat(message:Message):
-    response = get_answer_and_docs(message)
+    check_rate_limit()
+    response = get_answer_and_docs(message.message)
     response_content = {
         "question":message.message,
         "answer" : response["answer"],
@@ -31,7 +33,7 @@ def chat(message:Message):
     }
     return JSONResponse(content = {"content":response_content},status_code=200)
 
-@app.post("/indexing",description="index a website through this endpoint")
+@app.post("/indexing",description="index a website through this endpoint",dependencies=[Depends(require_indexing_key)])
 def indexing(url:str):
     try:
         response = upload_doc_url(url)
