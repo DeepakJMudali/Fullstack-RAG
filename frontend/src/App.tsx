@@ -1,5 +1,6 @@
 import AddWebsite from './components/AddWebsite'
 import Entry from './components/Entry'
+import OpenAiKey from './components/OpenAiKey'
 import { selectEntries } from './store/chatSlice'
 import { useAppSelector } from './store/hooks'
 import UserForm from './userForm'
@@ -16,7 +17,10 @@ function App() {
         {isEmpty && (
           <p>Get answers from the pages you’ve added, with the passages they came from.</p>
         )}
-        <AddWebsite />
+        <div className="actions">
+          <OpenAiKey />
+          <AddWebsite />
+        </div>
       </header>
       {!isEmpty && (
         <div className="thread">

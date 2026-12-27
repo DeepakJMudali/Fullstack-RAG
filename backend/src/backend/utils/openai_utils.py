@@ -1,11 +1,7 @@
-import os
-from openai import OpenAI, AsyncOpenAI
+from openai import OpenAI
 from langchain_core.prompts import  ChatPromptTemplate
 from dotenv import load_dotenv
 load_dotenv()
-
-client = OpenAI(api_key = os.getenv("OPENAI_API_KEY"))
-async_client = AsyncOpenAI(api_key = os.getenv("OPENAI_API_KEY"))
 
 # prompt_template = ChatPromptTemplate.from_messages([("system","""
 # Answer  the question based on given context,in a concise manner, in markdown and using bullet points where applicable.
@@ -15,8 +11,8 @@ async_client = AsyncOpenAI(api_key = os.getenv("OPENAI_API_KEY"))
 #     """Question:{question}"""
 # )
 # ])
-def get_embeddings(text:str):
-    embedings = client.embeddings.create(
+def get_embeddings(text:str, openai_key:str):
+    embedings = OpenAI(api_key=openai_key).embeddings.create(
         model="text-embedding-ada-002",
         input=text
     )

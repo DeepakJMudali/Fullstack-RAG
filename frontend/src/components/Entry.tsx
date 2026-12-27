@@ -27,7 +27,12 @@ function Entry({ entry }: { entry: ChatEntry }) {
 
       <div className="answer" aria-live="polite">
         {status === "loading" && (
-          <p className="searching">Searching your pages…</p>
+          <>
+            <p className="searching">Searching your pages…</p>
+            <p className="slow-note">
+              The server may be waking up. This can take a minute.
+            </p>
+          </>
         )}
         {status === "failed" && (
           <div className="failure">

@@ -37,7 +37,7 @@ function AddWebsite() {
 
   return (
     <>
-      <button type="button" className="button add-website" onClick={open}>
+      <button type="button" className="button" onClick={open}>
         {isLoading ? "Adding website…" : "Add a website"}
       </button>
 
@@ -48,7 +48,7 @@ function AddWebsite() {
       >
         <form onSubmit={handleSubmit} noValidate>
           <h2 id="website-title">Add a website</h2>
-          <p id="website-hint">
+          <p id="website-hint" className="hint">
             Only the page at this address is added, not the rest of the site.
             Adding a page again updates it.
           </p>

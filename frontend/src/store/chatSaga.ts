@@ -1,5 +1,6 @@
 import { call, put, takeLeading } from "redux-saga/effects";
-import { fetchAnswer, RateLimitError, type ChatAnswer } from "../api/chat";
+import { fetchAnswer, type ChatAnswer } from "../api/chat";
+import { UserError } from "../api/openaiKey";
 import {
   askQuestion,
   askQuestionFailed,
@@ -17,9 +18,9 @@ function* handleAskQuestion(action: ReturnType<typeof askQuestion>) {
       askQuestionFailed({
         id,
         error:
-          error instanceof RateLimitError
+          error instanceof UserError
             ? error.message
-            : "Couldn't get an answer. Check that the backend is running, then try again.",
+            : "Couldn't get an answer. Please try again in a moment.",
       }),
     );
   }

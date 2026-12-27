@@ -135,6 +135,18 @@
   color: var(--muted);
 }
 
+/* Only appears when an answer is slow, such as while a free server wakes up */
+.slow-note {
+  color: var(--muted);
+  animation: appear 0s 8s both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
 .failure {
   p {
     color: var(--error);
@@ -371,10 +383,18 @@
   gap: 16px;
 }
 
-.app-empty .add-website {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.app-empty .actions {
   position: absolute;
   top: 20px;
   right: 24px;
+  left: 24px;
 }
 
 .website-dialog {
@@ -396,7 +416,7 @@
     letter-spacing: -0.015em;
   }
 
-  #website-hint {
+  .hint {
     margin-top: 8px;
     font-size: 15px;
     line-height: 1.5;

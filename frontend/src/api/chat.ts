@@ -1,3 +1,5 @@
+import { requireOpenAiKey, UserError } from "./openaiKey";
+
 export interface Source {
   text: string;
   url: string | null;
@@ -19,18 +21,27 @@ interface ChatResponse {
   };
 }
 
-export class RateLimitError extends Error {}
+// Must match max_length on Message in backend/src/backend/app.py
+export const MAX_QUESTION_LENGTH = 2000;
 
 // "/api" is proxied to the FastAPI backend in vite.config.ts (vercel.json when live)
 export async function fetchAnswer(question: string): Promise<ChatAnswer> {
   const response = await fetch("/api/chat", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "X-OpenAI-Key": requireOpenAiKey(),
+    },
     body: JSON.stringify({ message: question }),
   });
 
   if (response.status === 429) {
-    throw new RateLimitError("Too many questions. Please try again later.");
+    throw new UserError("Too many questions. Please try again later.");
+  }
+  // The visitor's OpenAI key was rejected, or their account is out of credit
+  if (response.status === 402 || response.status === 403) {
+    const { detail }: { detail: string } = await response.json();
+    throw new UserError(detail);
   }
   if (!response.ok) {
     throw new Error(`Chat request failed with status ${response.status}`);

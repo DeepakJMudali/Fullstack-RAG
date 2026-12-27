@@ -1,4 +1,5 @@
 import os
+import re
 import secrets
 import time
 from collections import deque
@@ -6,7 +7,7 @@ from threading import Lock
 
 from fastapi import Header, HTTPException
 
-# Shared by all visitors, so these cap what the live site can spend on OpenAI.
+# Shared by all visitors, to keep the server from being overloaded.
 # Kept in memory: the counts start again when the server restarts.
 LIMITS = [(10, 60), (200, 24 * 60 * 60)]  # (max questions, seconds)
 
@@ -30,3 +31,10 @@ def require_indexing_key(x_indexing_key: str = Header(default="")) -> None:
     expected = os.getenv("INDEXING_KEY")
     if expected and not secrets.compare_digest(x_indexing_key.encode(), expected.encode()):
         raise HTTPException(401, "Wrong or missing indexing key.")
+
+
+def require_openai_key(x_openai_key: str = Header(default="", alias="X-OpenAI-Key")) -> str:
+    """The visitor's own key. Never log or store it."""
+    if not re.fullmatch(r"[\x21-\x7e]{1,300}", x_openai_key):
+        raise HTTPException(403, "Add your OpenAI key first, then try again.")
+    return x_openai_key

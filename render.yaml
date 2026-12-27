@@ -9,8 +9,6 @@ services:
     healthCheckPath: /docs
     envVars:
       # sync: false means Render asks for the value; never write keys in this file
-      - key: OPENAI_API_KEY
-        sync: false
       - key: QDRANT_API_KEY
         sync: false
       - key: CLUSTER_ENDPOINT

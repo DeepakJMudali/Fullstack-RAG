@@ -15,7 +15,7 @@ function Sources({ sources }: { sources: Source[] }) {
 
   return (
     <aside className="sources" aria-label="Sources">
-      <h3>From these pages</h3>
+      <h3>Passages searched</h3>
       {[...pages].map(([url, excerpts]) => {
         const link = parseWebUrl(url);
         return (
